@@ -51,11 +51,14 @@ class FSLoader(jinja2.BaseLoader):
             raise jinja2.TemplateNotFound(template)
         try:
             mtime = self.filesystem.getdetails(template).modified
+
             def reload():
                 return self.filesystem.getdetails(template).modified > mtime
         except fs.errors.MissingInfoNamespace:
+
             def reload():
                 return True
+
         with self.filesystem.open(template, encoding=self.encoding) as input_file:
             source = input_file.read()
         if self.use_syspath:

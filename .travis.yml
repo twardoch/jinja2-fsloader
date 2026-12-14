@@ -2,7 +2,6 @@ sudo: false
 language: python
 dist: xenial
 cache: pip
-
 python:
   - 2.7
   - 3.4
@@ -12,24 +11,18 @@ python:
 matrix:
   allow_failures:
     - python: 3.7
-
 before_install:
   - pip install -U -r ci/requirements.txt
-
 install:
   - pip install -U .
-
 script:
   - python -m coverage run setup.py test
-
 after_script:
   - python -m codecov
   - python -m codacy
-
 before_deploy:
   - python setup.py sdist bdist_wheel
   - twine check dist/*
-
 deploy:
   provider: script
   on:
@@ -38,8 +31,6 @@ deploy:
     repo: althonos/jinja2-fsloader
   skip_cleanup: true
   script: twine upload --skip-existing dist/*
-
 notifications:
   email:
-  - althonosdev@gmail.com
-
+    - althonosdev@gmail.com
